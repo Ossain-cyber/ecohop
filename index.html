@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoFootprint Tracker</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #a8edea, #fed6e3, #fbc2eb, #a1c4fd);
+      background-size: 300% 300%;
+      animation: bgMove 12s ease infinite;
+      color: #333;
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @keyframes bgMove {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #2c3e50;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+    }
+
+    .tagline {
+      font-size: 1.2rem;
+      color: #555;
+    }
+
+    .rabbit {
+      font-size: 3rem;
+      display: inline-block;
+      animation: bounce 1.5s ease infinite;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-15px); }
+      60% { transform: translateY(-8px); }
+    }
+
+    .rabbit:hover {
+      animation: wiggle 0.6s ease infinite;
+    }
+
+    @keyframes wiggle {
+      0% { transform: rotate(0); }
+      25% { transform: rotate(8deg); }
+      50% { transform: rotate(-8deg); }
+      75% { transform: rotate(5deg); }
+      100% { transform: rotate(0); }
+    }
+
+    .dashboard, .log-form, .tips-section {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 25px;
+      border: 3px solid #a1c4fd;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .stat-card {
+      background: white;
+      border: 2px dashed #fbc2eb;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      flex: 1;
+      min-width: 180px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #34495e;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2 i { color: #ff69b4; }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #a1c4fd;
+      border-radius: 10px;
+      font-size: 1rem;
+      background: #f8f9ff;
+    }
+
+    button {
+      background: linear-gradient(135deg, #a1c4fd, #fbc2eb);
+      color: white;
+      border: none;
+      padding: 14px 25px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .tip-card {
+      background: #f8f9fa;
+      border-left: 5px solid #ff69b4;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+    }
+
+    .positive { color: #27ae60; }
+    .negative { color: #e74c3c; }
+
+    footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #333;
+    }
+
+    footer a {
+      color: #34495e;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      .stats { flex-direction: column; }
+      .stat-card { min-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><i class="fas fa-leaf"></i> EcoFootprint Tracker <span class="rabbit">🐇</span></h1>
+      <p class="tagline">Track your impact, stay playful, and go green 🌱</p>
+    </header>
+
+    <section class="dashboard">
+      <h2><i class="fas fa-chart-line"></i> Your Impact Dashboard</h2>
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-label">Today's Footprint</div>
+          <div class="stat-value" id="today-footprint">0 kg</div>
+          <div class="stat-label">CO2e</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Weekly Average</div>
+          <div class="stat-value" id="weekly-average">0 kg</div>
+          <div class="stat-label">CO2e</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Compared to Avg</div>
+          <div class="stat-value" id="comparison">0%</div>
+          <div class="stat-label">Better/Worse</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="log-form">
+      <h2><i class="fas fa-clipboard-list"></i> Log Your Daily Activities</h2>
+      <form id="eco-form">
+        <label for="transport">Transportation Method</label>
+        <select id="transport">
+          <option value="2.5">Car (alone) - 2.5 kg CO2e per 10 miles</option>
+          <option value="0.8">Carpool - 0.8 kg CO2e per 10 miles</option>
+          <option value="0.5">Bus - 0.5 kg CO2e per 10 miles</option>
+          <option value="0.2">Train - 0.2 kg CO2e per 10 miles</option>
+          <option value="0.0">Bicycle/Walk - 0 kg CO2e</option>
+        </select>
+
+        <label for="distance">Distance (miles)</label>
+        <input type="number" id="distance" min="0" value="10">
+
+        <label for="diet">Diet Impact</label>
+        <select id="diet">
+          <option value="5.0">High Meat - 5.0 kg CO2e</option>
+          <option value="3.5">Medium Meat - 3.5 kg CO2e</option>
+          <option value="2.5">Low Meat - 2.5 kg CO2e</option>
+          <option value="1.5">Vegetarian - 1.5 kg CO2e</option>
+          <option value="1.0">Vegan - 1.0 kg CO2e</option>
+        </select>
+
+        <label for="energy">Home Energy Usage</label>
+        <select id="energy">
+          <option value="15.0">High - 15.0 kg CO2e</option>
+          <option value="10.0">Medium - 10.0 kg CO2e</option>
+          <option value="5.0">Low - 5.0 kg CO2e</option>
+          <option value="2.0">Very Low - 2.0 kg CO2e</option>
+        </select>
+
+        <button type="submit"><i class="fas fa-calendar-check"></i> Save Today's Log</button>
+      </form>
+    </section>
+
+    <section class="tips-section">
+      <h2><i class="fas fa-lightbulb"></i> Tips to Reduce Your Footprint</h2>
+      <div class="tip-card">
+        <h3>🚲 Transportation</h3>
+        <p>Try carpooling, using public transportation, or biking to work once a week.</p>
+      </div>
+      <div class="tip-card">
+        <h3>🥦 Diet</h3>
+        <p>Have one meat-free day per week. Beef has the highest carbon footprint.</p>
+      </div>
+      <div class="tip-card">
+        <h3>💡 Energy</h3>
+        <p>Turn off lights when not in use and unplug electronics. Every bit helps!</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Made by Hertz • <a href="https://www.facebook.com/lawal.hussain001" target="_blank">My Facebook</a>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (!localStorage.getItem('userData')) {
+        const initialData = { totalCO2: 0, logEntries: [] };
+        localStorage.setItem('userData', JSON.stringify(initialData));
+      }
+
+      const userData = JSON.parse(localStorage.getItem('userData'));
+      updateDashboard(userData);
+
+      document.getElementById('eco-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const transportValue = parseFloat(document.getElementById('transport').value);
+        const distance = parseFloat(document.getElementById('distance').value);
+        const dietValue = parseFloat(document.getElementById('diet').value);
+        const energyValue = parseFloat(document.getElementById('energy').value);
+
+        const transportImpact = transportValue * (distance / 10);
+        const dailyTotal = transportImpact + dietValue + energyValue;
+
+        const newEntry = {
+          date: new Date().toLocaleDateString(),
+          transport: transportImpact,
+          diet: dietValue,
+          energy: energyValue,
+          total: dailyTotal
+        };
+
+        userData.logEntries.push(newEntry);
+        userData.totalCO2 += dailyTotal;
+        localStorage.setItem('userData', JSON.stringify(userData));
+
+        updateDashboard(userData);
+        alert(`Logged: ${dailyTotal.toFixed(1)} kg CO2e`);
+        document.getElementById('eco-form').reset();
+        document.getElementById('distance').value = 10;
+      });
+
+      function updateDashboard(data) {
+        const todayFootprint = data.logEntries.length > 0 
+          ? data.logEntries[data.logEntries.length - 1].total 
+          : 0;
+        const weeklyAverage = data.logEntries.length > 0
+          ? data.totalCO2 / data.logEntries.length
+          : 0;
+        const usDailyAverage = 45;
+        const comparison = ((usDailyAverage - weeklyAverage) / usDailyAverage) * 100;
+
+        document.getElementById('today-footprint').textContent = `${todayFootprint.toFixed(1)} kg`;
+        document.getElementById('weekly-average').textContent = `${weeklyAverage.toFixed(1)} kg`;
+
+        const comparisonElement = document.getElementById('comparison');
+        if (comparison > 0) {
+          comparisonElement.className = 'stat-value positive';
+          comparisonElement.innerHTML = `${Math.abs(comparison).toFixed(1)}% <i class="fas fa-arrow-down"></i>`;
+        } else {
+          comparisonElement.className = 'stat-value negative';
+          comparisonElement.innerHTML = `${Math.abs(comparison).toFixed(1)}% <i class="fas fa-arrow-up"></i>`;
+        }
+      }
+    });
+  </script>
+</body>
+</html>
